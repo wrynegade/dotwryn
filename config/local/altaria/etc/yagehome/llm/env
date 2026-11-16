@@ -1,0 +1,16 @@
+#
+# enables yage/home `ollama-llm` on this host (linked to /etc/yagehome/llm/env)
+# install with `scwrypts -g yagehome llm/install`; see llm/README.md in yage/home
+#
+
+# ollama-cuda | ollama-rocm | ollama
+YAGEHOME_LLM__GPU=ollama-cuda
+
+# pre-pulled on install; must match the altaria host model in application/lite-llm (yage/home)
+YAGEHOME_LLM__MODEL=qwen3.6:35b
+
+# (optional) unload the model and free VRAM after this much idle time (default 5m)
+YAGEHOME_LLM__KEEP_ALIVE=5m
+
+# (optional) tokens; size to VRAM and match maxInputTokens for altaria in application/lite-llm (default 32768)
+YAGEHOME_LLM__CONTEXT_LENGTH=32768
