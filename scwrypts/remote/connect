@@ -127,7 +127,7 @@ MAIN() {
 				locale charmap 2>/dev/null | grep -qi 'UTF-8' \
 					&& TMUX_ARGS+=(-u)
 
-				REMOTE_COMMAND="tmux ${TMUX_ARGS[@]} new-session -As $TMUX_SESSION_NAME"
+				REMOTE_COMMAND="tmux ${TMUX_ARGS[@]} new-session -ADs $TMUX_SESSION_NAME"
 				;;
 		esac
 	}
