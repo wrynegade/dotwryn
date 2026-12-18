@@ -3,7 +3,8 @@ command -v claude &>/dev/null || return 0
 claude.home() {
 	# Claude Code against the lite-llm router (wrynegade/home application/lite-llm)
 	#
-	# every model slot -> "yagehome" model group (GPU host, CPU fallback)
+	# every model slot -> "yagehome" model group (yagehome-llm GPU hosts)
+	# CLAUDE_CODE_MAX_CONTEXT_TOKENS matches hostDefaults.maxInputTokens in application/lite-llm
 	#
 	# plain `claude` is untouched and keeps using the subscription
 	local router_url="${CLAUDE_HOME__ROUTER_URL:-http://192.168.69.100:11434}"
@@ -19,5 +20,6 @@ claude.home() {
 	ANTHROPIC_DEFAULT_HAIKU_MODEL=yagehome \
 	ANTHROPIC_DEFAULT_SONNET_MODEL=yagehome \
 	ANTHROPIC_DEFAULT_OPUS_MODEL=yagehome \
+	CLAUDE_CODE_MAX_CONTEXT_TOKENS=131072 \
 		claude "${@}"
 }

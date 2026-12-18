@@ -93,3 +93,8 @@ hl.on("hyprland.start", function()
 	-- zapdos keyboard
 	hl.exec_cmd("razer-cli --device IO2524F99900428 --brightness 5 --effect multicolor")
 end)
+
+--------------------------------------------------------------------------------
+
+hl.env("LIBVA_DRIVER_NAME", "nvidia")
+hl.config({ render = { cm_auto_hdr = 0, send_content_type = false } })
