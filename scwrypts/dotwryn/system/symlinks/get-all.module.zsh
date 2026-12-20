@@ -16,7 +16,7 @@ ${scwryptsmodule}() {
 
 		local find_args=(
 			-mindepth 1
-			-type -f
+			-type f
 
 			# scwrypts/environments linked in next section
 			-not -path "${DOTWRYN}/config/user/scwrypts/environments/*"  

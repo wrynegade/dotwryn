@@ -8,7 +8,7 @@ setup.filesystem.git() {
 	REMOTE_UPSTREAMS=(
 		'git@github.com:wrynegade/dotwryn.git'
 		'git@yage.io:wrynegade/dotwryn.git'
-		'git@bitbucket.org:wrynegade/dotwryn.git'
+		'git@ssh.bitbucket.org:wrynegade/dotwryn.git'
 		) setup.filesystem.git._.remotes '.wryn'
 
 	SOURCE_DIR="${DOTWRYN_SETUP__DOTWRYN}/zsh/plugins/code-activator" \
@@ -55,7 +55,7 @@ setup.filesystem.git._.remotes() {
 				git -C "${SOURCE_DIR}" remote rm  yage 2>/dev/null
 				git -C "${SOURCE_DIR}" remote add yage "${remote_upstream}"
 				;;
-			( git@bitbucket.org:* )
+			( git@ssh.bitbucket.org:* )
 				git -C "${SOURCE_DIR}" remote rm  bitbucket 2>/dev/null
 				git -C "${SOURCE_DIR}" remote add bitbucket "${remote_upstream}"
 				;;
