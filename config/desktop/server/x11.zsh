@@ -15,7 +15,7 @@ for BACKGROUND_APPLICATION in \
 	apps \
 	/usr/lib/xfce-polkit/xfce-polkit \
 	/usr/lib/xfce4/notifyd/xfce4-notifyd \
-	"${DOTWRYN}/config/local/$(hostnamectl --static)/bin/default" \
+	"${DOTWRYN}/config/host-overrides/$(hostnamectl --static)/bin/default" \
 	;
 do
 	command -v ${BACKGROUND_APPLICATION} && exec ${BACKGROUND_APPLICATION} &

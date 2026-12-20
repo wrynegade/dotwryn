@@ -9,7 +9,7 @@ font:
     FontAwesome
 
 application-launcher: >-
-  "rofi -theme $DOTWRYN/config/rofi.theme.rasi -modes drun,run -show run"
+  "rofi -theme $DOTWRYN/config/user/rofi/theme.rasi -modes drun,run -show run"
 
 # application-launcher: >-
 #   dmenu_run -c -l 5 -fn 'DejaVuSansMono Nerd Font-25'

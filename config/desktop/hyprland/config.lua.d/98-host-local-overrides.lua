@@ -14,5 +14,5 @@ end
 
 ------------------------------------------
 
-dofile_if_exists(dotwryn.DOTWRYN .. "/config/local/" .. HOSTNAME .. "/user/hypr/host.lua")
+dofile_if_exists(dotwryn.DOTWRYN .. "/config/host-overrides/" .. HOSTNAME .. "/user/hypr/host.lua")
 dofile_if_exists((os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr/local.lua")

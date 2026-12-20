@@ -6,7 +6,7 @@ local dotwryn = ...  -- ../config.lua
 -- ---------------------------------------------------------------------
 -- hosts define their monitors and layouts using the following spec:
 --
--- (inside config/local/<host>/user/hypr/host.lua)
+-- (inside config/host-overrides/<host>/user/hypr/host.lua)
 --
 --   dotwryn.monitors.<name> = {
 --     output               = "<connector>",           -- e.g. "DP-1"; a "desc:" rule can't re-enable a disabled monitor

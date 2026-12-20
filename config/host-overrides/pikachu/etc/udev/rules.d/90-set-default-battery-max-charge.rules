@@ -1,0 +1,1 @@
+ACTION=="add", RUN+="/home/w0ryn/.local/share/wryn/config/host-overrides/pikachu/bin/set-battery-max-charge"

@@ -2,5 +2,6 @@
 import = [
 	"/home/w0ryn/.config/alacritty/default.toml",
 	"/home/w0ryn/.config/alacritty/theme.toml",
+	"/home/w0ryn/.config/alacritty/host.toml",
 	"/home/w0ryn/.config/alacritty/local.toml",
 	]

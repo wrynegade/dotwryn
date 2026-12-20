@@ -76,7 +76,7 @@ Scope {
 		show("volume", sink, "volume-max", `press ${remaining} more to go past 100%`)
 	}
 
-	// sound effects : names from $DOTWRYN/config/sfx.map, files in DESKTOP__SFX_PATH
+	// sound effects : names from $DOTWRYN/config/desktop/sfx.map, files in DESKTOP__SFX_PATH
 	property string sfxPath: ""
 	property var    sfxFiles: ({})
 
@@ -93,7 +93,7 @@ Scope {
 	}
 
 	FileView {
-		path: Quickshell.env("DOTWRYN") + "/config/sfx.map"
+		path: Quickshell.env("DOTWRYN") + "/config/desktop/sfx.map"
 		watchChanges: true
 		onFileChanged: reload()
 		onLoaded: {

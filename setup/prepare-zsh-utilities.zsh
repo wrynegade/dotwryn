@@ -63,30 +63,16 @@ unset -f setup.prepare-zsh-utilities._.error  # echo.error takes over from here
 
 setup.scwrypts() {
 	CI=1 \
-	CONFIG__USER_SETTINGS="${DOTWRYN_SETUP__DOTWRYN}/config/scwrypts/dotfiles.zsh" \
+	CONFIG__USER_SETTINGS="${DOTWRYN_SETUP__DOTWRYN}/config/user/scwrypts/dotfiles.zsh" \
 	DOTWRYN="${DOTWRYN_SETUP__DOTWRYN}" \
 		"${DOTWRYN_SETUP__DOTWRYN}/zsh/plugins/scwrypts/scwrypts" -n "${@}"
 }
 
 ##########################################
 
-# >>> scwrypts bug! <<<
-# there's currently no way to provide SCWRYPTS_GROUP_DIRS outside of
-# the users config.zsh; this is a temporary measure to register the
-# `dotwryn` scwrypts group for a first-time setup run
-
+# manual symlink required for initial scwrypts config
 scwrypts_user_config="${XDG_CONFIG_HOME:-${HOME}/.config}/scwrypts/config.zsh"
-if [[ -f "${scwrypts_user_config}" ]]
-then
-	: # user config already setup; do not modify
-else
-	: \
-		&& mkdir -p -- "${scwrypts_user_config:h}" \
-		&& cp -- "${DOTWRYN_SETUP__DOTWRYN}/zsh/plugins/scwrypts/zsh/config.user.zsh" "${scwrypts_user_config}" \
-		&& echo "SCWRYPTS_GROUP_DIRS+=(\"${DOTWRYN_SETUP__DOTWRYN}/scwrypts\")" >> "${scwrypts_user_config}" \
-	;
-fi
-unset scwrypts_user_config
+ln -sf -- "${DOTWRYN_SETUP__DOTWRYN}/config/user/scwrypts/config.zsh"
 
 #####################################################################
 

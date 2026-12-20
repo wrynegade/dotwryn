@@ -4,7 +4,7 @@
 		"${GOPATH}/bin" \
 		"${HOME}/.local/bin" \
 		"${DOTWRYN}/config/bin" \
-		"${DOTWRYN}/config/local/$(hostnamectl --static)/bin" \
+		"${DOTWRYN}/config/host-overrides/$(hostnamectl --static)/bin" \
 		;
 	do
 		echo "$PATH" | sed 's/:/\n/g' | grep -q "^$PATH_ENTRY$" \

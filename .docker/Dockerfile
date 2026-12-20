@@ -54,7 +54,7 @@ COPY . /root/.wryn
 RUN : \
     && echo "#!/bin/zsh" > /bin/hostnamectl && echo "echo container" > /bin/hostnamectl && chmod +x /bin/hostnamectl \
     && echo "#!/bin/zsh" > /bin/scwrypts && echo '/root/.wryn/zsh/plugins/scwrypts/scwrypts $@' >> /bin/scwrypts && chmod +x /bin/scwrypts \
-    && mkdir -p /root/.wryn/config/local/container/bin \
+    && mkdir -p /root/.wryn/config/host-overrides/container/bin \
     && sed -i 's|/bin/ash|/bin/zsh|g' /etc/passwd \
     && /bin/zsh -c '/root/.wryn/setup/run --min --ci --force-root --no-logfile --skip config' \
     && echo 'source /root/.wryn/zsh/rc' > /root/.zshrc \

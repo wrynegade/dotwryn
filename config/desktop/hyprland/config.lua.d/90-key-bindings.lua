@@ -45,7 +45,7 @@ bind({
 	["SUPER + SHIFT + p"]     = dotwryn.scwrypts.hyprland.set_background("theme"),
 
 	["SUPER + SHIFT + minus"] = hl.dsp.exec_cmd("pidof hyprlock || hyprlock"),
-	["SUPER + space"]         = hl.dsp.exec_cmd("rofi -theme $DOTWRYN/config/rofi.theme.rasi -modes drun,run -show run"),
+	["SUPER + space"]         = hl.dsp.exec_cmd("rofi -theme $DOTWRYN/config/user/rofi/theme.rasi -modes drun,run -show run"),
 	["SUPER + backslash"]     = dotwryn.scwrypts.hyprland.screenshot(),
 
 	--

@@ -30,8 +30,8 @@ ${scwryptsmodule}.parse() {
 
 	((POSITIONAL_ARGS+=1))
 
-	# mapped names live in $DOTWRYN/config/sfx.map (shared with the hyprland quickshell)
-	local mapped_file="$(awk -v name="${1}" '!/^#/ && $1 == name { print $2; exit }' "${DOTWRYN}/config/sfx.map" 2>/dev/null)"
+	# mapped names live in $DOTWRYN/config/desktop/sfx.map (shared with the hyprland quickshell)
+	local mapped_file="$(awk -v name="${1}" '!/^#/ && $1 == name { print $2; exit }' "${DOTWRYN}/config/desktop/sfx.map" 2>/dev/null)"
 
 	[[ "${mapped_file}" ]] \
 		&& SFX_FILE="${DESKTOP__SFX_PATH}/${mapped_file}" \

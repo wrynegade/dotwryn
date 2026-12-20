@@ -45,7 +45,7 @@ ${scwryptsmodule}() {
 ${scwryptsmodule}.parse() { return 0; }
 
 ${scwryptsmodule}.parse.locals() {
-	local TERMINFO_PATH="${DOTWRYN}/config/terminfo"
+	local TERMINFO_PATH="${DOTWRYN}/config/desktop/terminfo"
 }
 
 ${scwryptsmodule}.parse.usage() {

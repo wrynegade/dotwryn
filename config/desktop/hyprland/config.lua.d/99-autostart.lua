@@ -25,7 +25,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("1password --silent")
 	hl.dispatch(dotwryn.scwrypts.tmux.omni())
 	hl.exec_cmd("/usr/lib/xfce-polkit/xfce-polkit")
-	hl.exec_cmd("command -v apps && apps")  -- host-local background apps ($DOTWRYN/config/local/<hostname>/bin/apps)
+	hl.exec_cmd("command -v apps && apps")  -- host-local background apps ($DOTWRYN/config/host-overrides/<hostname>/bin/apps)
 end)
 
 if dotwryn.monitor_layouts["default"] ~= nil then
