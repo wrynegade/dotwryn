@@ -84,7 +84,24 @@ dotwryn.monitor_layouts["smol-game"] = {
 
 --------------------------------------------------------------------------------
 
+-- the layout's mirrors can come up holding focus, leaving no workspace for the keybinds to act on;
+-- whenever focus lands on a monitor that isn't usable (a mirror, or none), move it to the primary
+local focus_primary_if_lost = function()
+	local active = hl.get_active_monitor()
+	for _, monitor in ipairs(hl.get_monitors()) do
+		if active ~= nil and monitor.name == active.name then return end
+	end
+
+	local primary = dotwryn.monitor_layouts[dotwryn.active_monitor_layout.name].primary
+	hl.dispatch(hl.dsp.focus({ monitor = dotwryn.monitors[primary].output }))
+end
+
+hl.on("monitor.added", focus_primary_if_lost)
+hl.on("monitor.layout_changed", focus_primary_if_lost)
+
 hl.on("hyprland.start", function()
+	focus_primary_if_lost()
+
 	hl.exec_cmd("hypridle")  -- ./hypridle.conf : power the desk monitor off after an hour idle
 
 	-- office mouse
