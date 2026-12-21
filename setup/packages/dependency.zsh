@@ -109,9 +109,11 @@ setup.packages.install-dependencies() {
 	[[ "${installer}" != generic ]] \
 		|| echo.warning 'no supported package manager detected; dependencies can only be verified, not installed'
 
-	local requested_config="${DOTWRYN_SETUP__INSTALLATION_PROFILE:-default}"
+	local -a requested_profiles
+	requested_profiles=("${DOTWRYN_SETUP__INSTALLATION_PROFILE:-default}" "${DOTWRYN_SETUP__EXTRA_PROFILES[@]}")
 
 	local name field target
+	local -a installed_by
 	local -a targets
 	local -A package_names       # resolved package -> space-joined logical dependency names
 	local -a executable_names    # dependency names that must resolve via `command -v` (no-executable excluded)
@@ -122,7 +124,9 @@ setup.packages.install-dependencies() {
 	do
 		(( ${DOTWRYN_SETUP__EXCLUDE[(Ie)${name}]} )) && continue
 
-		[[ ",${DEPENDENCY[${name}:installed-by]}," == *",${requested_config},"* ]] || continue
+		# skip unless the dependency belongs to at least one requested profile
+		installed_by=("${(s:,:)DEPENDENCY[${name}:installed-by]}")
+		[[ "${#installed_by:*requested_profiles}" -gt 0 ]] || continue
 
 		field="${DEPENDENCY[${name}:only-on]}"
 		[[ -n "${field}" ]] && [[ ",${field}," != *",${installer},"* ]] && continue
@@ -143,7 +147,7 @@ setup.packages.install-dependencies() {
 			package_names[${target}]+=" ${name}"
 		done
 	done
-	unset name field target targets
+	unset name field target targets installed_by
 
 	if [[ "${installer}" == generic ]]
 	then

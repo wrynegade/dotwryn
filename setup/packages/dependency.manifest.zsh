@@ -3,10 +3,14 @@
 # current profiles:
 #   --extended (default) -> installs all my favorite tools
 #   --min                -> only installs essentials (deemed by ME)
+#
+# add-ons (combine with any profile):
+#   --i3                 -> legacy i3 / X11 desktop; hyprland is the default
 
 INSTALLED_BY__all=(--installed-by 'default,min,extended-macos-cask')
 INSTALLED_BY__extended=(--installed-by 'default,extended-macos-cask')
 INSTALLED_BY__extended_macos_cask=(--installed-by 'extended-macos-cask')
+INSTALLED_BY__i3=(--installed-by 'i3')
 
 #####################################################################
 
@@ -105,18 +109,24 @@ dependency_args=("${INSTALLED_BY__extended[@]}" --only-on yay,dnf,apt-get)
 dependency brave           --yay brave-bin
 dependency flameshot
 dependency google-chrome   --yay google-chrome-stable
-dependency i3              --yay i3-wm                             --apt-get i3-wm
-dependency lxappearance
 dependency node            --yay nodejs               --dnf nodejs --apt-get nodejs
 dependency npm
 dependency obs-studio
-dependency picom
 dependency playerctl
-dependency polybar
 dependency rofi
 
 dependency --no-executable otf-monaspace
 dependency --no-executable ttf-nerd-fonts-symbols
+
+#######################
+
+# linux i3 (opt-in with --i3)
+dependency_args=("${INSTALLED_BY__i3[@]}" --only-on yay,dnf,apt-get)
+
+dependency i3              --yay i3-wm                             --apt-get i3-wm
+dependency lxappearance
+dependency picom
+dependency polybar
 
 #######################
 
@@ -169,5 +179,5 @@ dependency xquartz       --brew cask:xquartz
 #####################################################################
 unset \
 	dependency_args \
-	INSTALLED_BY__all INSTALLED_BY__extended INSTALLED_BY__extended_macos_cask \
+	INSTALLED_BY__all INSTALLED_BY__extended INSTALLED_BY__extended_macos_cask INSTALLED_BY__i3 \
 	;

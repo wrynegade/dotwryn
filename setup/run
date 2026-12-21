@@ -7,6 +7,7 @@ DOTWRYN_SETUP__OVERWRITE_EXISTING=false
 DOTWRYN_SETUP__USE_LOGFILE=true
 DOTWRYN_SETUP__STRICT=false
 DOTWRYN_SETUP__INSTALLATION_PROFILE=default
+DOTWRYN_SETUP__EXTRA_PROFILES=()
 DOTWRYN_SETUP__EXCLUDE=()
 DOTWRYN_SETUP__STEPS=(filesystem packages config)
 
@@ -76,6 +77,10 @@ setup.run._.usage() {
 
 			( --min )  # shorthand for '--installation-profile min'
 				DOTWRYN_SETUP__INSTALLATION_PROFILE=min
+				;;
+
+			( --i3 )  # also install the i3 / X11 desktop stack; adds to whichever profile is selected
+				DOTWRYN_SETUP__EXTRA_PROFILES+=(i3)
 				;;
 
 			( --skip ) _s=2  # <step> don't run <step>; repeatable, incompatible with --only

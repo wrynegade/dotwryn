@@ -71,8 +71,11 @@ setup.scwrypts() {
 ##########################################
 
 # manual symlink required for initial scwrypts config
-scwrypts_user_config="${XDG_CONFIG_HOME:-${HOME}/.config}/scwrypts/config.zsh"
-ln -sf -- "${DOTWRYN_SETUP__DOTWRYN}/config/user/scwrypts/config.zsh"
+ln -sf -- \
+	"${DOTWRYN_SETUP__DOTWRYN}/config/user/scwrypts/config.zsh" \
+	"${XDG_CONFIG_HOME:-${HOME}/.config}/scwrypts/config.zsh" \
+	;
+
 
 #####################################################################
 
